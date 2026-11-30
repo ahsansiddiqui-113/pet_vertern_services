@@ -1,4 +1,4 @@
-import { CATALOG, money, PET_SIZES, servicePrice } from "@/lib/catalog";
+import { CATALOG, money, PET_SIZE_IMG, PET_SIZES, servicePrice } from "@/lib/catalog";
 import type { Dict } from "@/lib/i18n";
 
 /** Services x pet sizes, straight from the catalog so it never drifts from the booking form. */
@@ -10,7 +10,10 @@ export function PriceTable({ t }: { t: Dict }) {
           <tr className="border-b border-border bg-muted/60 text-start">
             <th className="px-4 py-3 text-start font-semibold">{t.prices.service}</th>
             {PET_SIZES.map((s) => (
-              <th key={s.id} className="px-3 py-3 text-center font-semibold">{t.catalog.sizes[s.id]}</th>
+              <th key={s.id} className="px-3 py-3 text-center font-semibold">
+                <img src={PET_SIZE_IMG[s.id]} alt="" width={48} height={48} loading="lazy" className="mx-auto mb-1 size-12 rounded-full object-cover" />
+                {t.catalog.sizes[s.id]}
+              </th>
             ))}
           </tr>
         </thead>

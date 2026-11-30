@@ -1,0 +1,9 @@
+Pet photos from Unsplash, used under the Unsplash License (free for commercial use, no attribution required).
+https://unsplash.com/license
+
+cat.jpg        https://unsplash.com/photos/a-close-up-of-a-cat-looking-at-the-camera-rj4KLIcDwwc
+small-dog.jpg  https://unsplash.com/photos/brown-and-white-pomeranian-mix-puppy-wEzlPGcjn-s
+medium-dog.jpg https://unsplash.com/photos/black-and-white-american-pitbull-terrier-with-blue-collar-exinimJFGd0
+large-dog.jpg  https://unsplash.com/photos/german-shepherd-dog-with-tongue-out-lying-on-grass-3XSTWsYgIr4
+
+Cropped to 600x600. Replace with your own photos of pets you have groomed whenever you like.

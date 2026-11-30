@@ -8,7 +8,15 @@ export const PET_SIZES: { id: PetSize; label: string }[] = [
   { id: "large_dog", label: "Large Dog" },
 ];
 
-export const SPECIES = ["Dog", "Cat", "Bird", "Rabbit", "Other"] as const;
+/** Photo shown for each pet size (files live in /public/pets). */
+export const PET_SIZE_IMG: Record<string, string> = {
+  cat: "/pets/cat.jpg",
+  small_dog: "/pets/small-dog.jpg",
+  medium_dog: "/pets/medium-dog.jpg",
+  large_dog: "/pets/large-dog.jpg",
+};
+
+export const SPECIES =["Dog", "Cat", "Bird", "Rabbit", "Other"] as const;
 
 type Price = number | Record<Exclude<PetSize, "other">, number>;
 

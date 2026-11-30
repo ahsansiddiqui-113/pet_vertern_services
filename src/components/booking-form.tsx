@@ -13,6 +13,7 @@ import {
   money,
   PAYMENT_METHODS,
   PET_SIZES,
+  PET_SIZE_IMG,
   servicePrice,
   SPECIES,
   TIME_WINDOWS,
@@ -296,11 +297,21 @@ export function BookingForm({
     <form onSubmit={submit} className="grid gap-4 pb-28 lg:grid-cols-2 lg:pb-0" noValidate>
       <Section className="lg:col-span-2" n={1} icon={<Scissors className="size-5 text-primary" />} title={t.groomTitle}>
         <p className="mb-2 text-sm font-medium">{t.petSize}</p>
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {PET_SIZES.map((s) => (
-            <Chip key={s.id} active={petSize === s.id} onClick={() => setPetSize(s.id)}>
-              {T.catalog.sizes[s.id]}
-            </Chip>
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={petSize === s.id}
+              onClick={() => setPetSize(s.id)}
+              className={cn(
+                "flex cursor-pointer items-center gap-3 rounded-xl border p-2 text-start transition-colors",
+                petSize === s.id ? "border-primary bg-primary/5 ring-2 ring-primary" : "border-border bg-card hover:bg-muted",
+              )}
+            >
+              <img src={PET_SIZE_IMG[s.id]} alt="" width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-lg object-cover" />
+              <span className="text-sm font-semibold leading-tight">{T.catalog.sizes[s.id]}</span>
+            </button>
           ))}
         </div>
         <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">{grooming.map((s) => serviceCard(s))}</div>
