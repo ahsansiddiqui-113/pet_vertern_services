@@ -23,7 +23,7 @@ async function init(): Promise<DB> {
   let db: DB;
   if (url) {
     const postgres = (await import("postgres")).default;
-    db = drizzlePg(postgres(url, { max: 5 }), { schema }) as unknown as DB;
+    db = drizzlePg(postgres(url, { max: 5, prepare: false }) /* prepare:false works with pooled (pgbouncer) URLs such as Neon */, { schema }) as unknown as DB;
     // Production: create tables with `npm run db:push` (drizzle-kit push).
   } else {
     if (process.env.NODE_ENV === "production") throw new Error("DATABASE_URL is required in production (run `npm run db:push` once).");
