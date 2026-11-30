@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --background: #fbf8f3;
+  --foreground: #1d2b27;
+  --card: #ffffff;
+  --muted: #f0ebe2;
+  --muted-foreground: #62706b;
+  --border: #e3dccf;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --accent: #f59e0b;
+  --ring: #0f766e;
+  --danger: #b91c1c;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Dog animations ---------- */
+.run-stage { perspective: 700px; }
+
+.run-dog {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.run-near  { animation: run-right 11s linear infinite; z-index: 3; }
+.run-near2 { animation: run-right 11s linear infinite; animation-delay: -5.5s; z-index: 3; bottom: 4px; }
+.run-back  { animation: run-left 17s linear infinite; animation-delay: -4s; bottom: 18px; z-index: 2; opacity: .9; }
+.run-far   { animation: run-right 26s linear infinite; animation-delay: -12s; bottom: 34px; z-index: 1; opacity: .6; }
+.run-back .dog-side { transform: scaleX(-1); }
+
+@keyframes run-right { from { transform: translateX(-25vw) rotateY(-14deg); } to { transform: translateX(105vw) rotateY(-14deg); } }
+@keyframes run-left  { from { transform: translateX(105vw) rotateY(14deg); } to { transform: translateX(-25vw) rotateY(14deg); } }
+
+.dog-bob { animation: dog-bob .42s ease-in-out infinite; transform-origin: 50% 100%; }
+.dog-shadow { animation: dog-shadow .42s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+@keyframes dog-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+@keyframes dog-shadow { 0%, 100% { transform: scaleX(1); opacity: .18; } 50% { transform: scaleX(.8); opacity: .1; } }
+
+.dog-leg { transform-box: fill-box; transform-origin: 50% 8%; animation: leg-swing .42s ease-in-out infinite; }
+.dog-leg-a, .dog-leg-c { animation-delay: -.21s; }
+@keyframes leg-swing { 0%, 100% { transform: rotate(36deg); } 50% { transform: rotate(-36deg); } }
+
+.dog-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: tail-wag .3s ease-in-out infinite alternate; }
+@keyframes tail-wag { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+.dog-ear { transform-box: fill-box; transform-origin: 50% 0%; animation: ear-flap .42s ease-in-out infinite; }
+@keyframes ear-flap { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(32deg); } }
+
+/* Peeking dog: pops up, waves, ducks down */
+.peek-dog { transform: translateY(105%); animation: peek 8s ease-in-out infinite; }
+@keyframes peek {
+  0%, 12% { transform: translateY(105%); }
+  22%, 62% { transform: translateY(8%); }
+  70%, 100% { transform: translateY(105%); }
+}
+.peek-paw { transform-box: fill-box; transform-origin: 50% 100%; animation: paw-wave .6s ease-in-out infinite alternate; }
+.peek-paw-r { animation-delay: -.3s; }
+@keyframes paw-wave { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+/* Floating paw prints behind the hero */
+.paw-float { position: absolute; color: var(--primary); opacity: .08; animation: paw-drift 14s ease-in-out infinite; }
+@keyframes paw-drift { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-22px) rotate(calc(var(--r, 0deg) + 10deg)); } }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .run-dog, .dog-bob, .dog-shadow, .dog-leg, .dog-tail, .dog-ear, .peek-paw, .paw-float { animation: none !important; }
+  .run-near { left: 55%; } .run-near2 { left: 25%; } .run-back { left: 70%; } .run-far { left: 8%; }
+  .peek-dog { animation: none; transform: translateY(8%); }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Urdu: use a font with proper Arabic-script shaping and slightly looser lines */
+html[lang="ur"] body { font-family: var(--font-urdu), var(--font-geist), ui-sans-serif, system-ui, sans-serif; line-height: 1.75; }
+html[lang="ur"] .font-mono { font-family: ui-monospace, monospace; }
